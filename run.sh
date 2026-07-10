@@ -7,6 +7,16 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_NAME="OPA Sample"
+ENV_FILE="$SCRIPT_DIR/.env"
+
+# Load .env values when present so image version is configurable in one place.
+if [ -f "$ENV_FILE" ]; then
+    set -a
+    source "$ENV_FILE"
+    set +a
+fi
+
+OPA_IMAGE="${OPA_IMAGE:-openpolicyagent/opa:1.18.2}"
 
 echo "================================================"
 echo "OPA Learning Application - Starting"
@@ -85,7 +95,7 @@ else
         --name opa \
         -p 8181:8181 \
         -v "$SCRIPT_DIR:/policies" \
-        openpolicyagent/opa:latest \
+        "$OPA_IMAGE" \
         run --server --addr 0.0.0.0:8181 /policies/authz.rego
     
     # Wait for OPA to start

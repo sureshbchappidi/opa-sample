@@ -6,6 +6,14 @@ setlocal enabledelayedexpansion
 
 set SCRIPT_DIR=%~dp0
 set PROJECT_NAME=OPA Sample
+set OPA_IMAGE=openpolicyagent/opa:1.18.2
+
+REM Load OPA_IMAGE from .env if present
+if exist "%SCRIPT_DIR%.env" (
+    for /f "usebackq tokens=1,* delims==" %%A in ("%SCRIPT_DIR%.env") do (
+        if /I "%%~A"=="OPA_IMAGE" set "OPA_IMAGE=%%~B"
+    )
+)
 
 echo ================================================
 echo OPA Learning Application - Starting
@@ -67,7 +75,7 @@ if errorlevel 1 (
         --name opa ^
         -p 8181:8181 ^
         -v "%SCRIPT_DIR%:/policies" ^
-        openpolicyagent/opa:latest ^
+        %OPA_IMAGE% ^
         run --server --addr 0.0.0.0:8181 /policies/authz.rego
     
     REM Wait for OPA to start

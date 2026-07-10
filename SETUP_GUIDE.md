@@ -52,6 +52,19 @@ cd "/path/to/OPA Sample"
 
 ---
 
+## Step 2.5: Choose OPA Image Version
+
+The run scripts read OPA image settings from `.env`:
+
+```env
+OPA_IMAGE=openpolicyagent/opa:1.18.2
+```
+
+- Keep a pinned tag (recommended) for consistent results.
+- Use `openpolicyagent/opa:latest` if you want automatic upgrades.
+
+---
+
 ## Step 3: Check Available Space
 
 Ensure you have at least **200MB free** for the Docker image:
@@ -127,7 +140,7 @@ docker run -d \
   --name opa \
   -p 8181:8181 \
   -v $(pwd):/policies \
-  openpolicyagent/opa:latest \
+  openpolicyagent/opa:1.18.2 \
   run --server --addr 0.0.0.0:8181 /policies/authz.rego
 ```
 
@@ -137,7 +150,7 @@ docker run -d ^
   --name opa ^
   -p 8181:8181 ^
   -v %cd%:/policies ^
-  openpolicyagent/opa:latest ^
+  openpolicyagent/opa:1.18.2 ^
   run --server --addr 0.0.0.0:8181 /policies/authz.rego
 ```
 
@@ -147,7 +160,7 @@ docker run -d `
   --name opa `
   -p 8181:8181 `
   -v ${pwd}:/policies `
-  openpolicyagent/opa:latest `
+  openpolicyagent/opa:1.18.2 `
   run --server --addr 0.0.0.0:8181 /policies/authz.rego
 ```
 
@@ -236,7 +249,7 @@ docker logs opa
 Common causes:
 - Insufficient memory
 - Invalid Rego syntax (check `authz.rego` has `if` keywords)
-- Corrupted Docker image → `docker pull openpolicyagent/opa:latest`
+- Corrupted Docker image → `docker pull openpolicyagent/opa:1.18.2`
 
 ### Problem: "requests module not found"
 **Solution**: Ensure virtual environment is activated:

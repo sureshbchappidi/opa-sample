@@ -45,6 +45,48 @@ chmod +x run.sh
 run.bat
 ```
 
+### OPA Image Version Configuration
+
+This project reads the OPA image tag from `.env`:
+
+```env
+OPA_IMAGE=openpolicyagent/opa:1.18.2
+```
+
+- For stable, repeatable behavior, keep a pinned version (for example `1.18.2`).
+- To always use the newest release, change it to `openpolicyagent/opa:latest`.
+
+## Quick Checks
+
+Before running tests, you can quickly verify OPA and Docker:
+
+```bash
+# 1) Check if OPA is on PATH
+which opa
+
+# 2) Check OPA version
+opa version
+
+# 3) Check if OPA container is running
+docker ps | grep opa
+```
+
+### macOS (Homebrew): Check if OPA is installed
+
+```bash
+# Shows OPA formula details if installed
+brew list --formula | grep open-policy-agent
+
+# Shows install path and version details
+brew info open-policy-agent
+```
+
+If OPA is not installed via Homebrew:
+
+```bash
+brew install open-policy-agent
+```
+
 ## Manual Setup (Alternative)
 
 If you prefer to set up manually:
@@ -68,7 +110,7 @@ docker run -d \
   --name opa \
   -p 8181:8181 \
   -v $(pwd):/policies \
-  openpolicyagent/opa:latest \
+   openpolicyagent/opa:1.18.2 \
   run --server --addr 0.0.0.0:8181 /policies/authz.rego
 ```
 
@@ -301,5 +343,5 @@ This is an educational project. Feel free to modify and use for learning purpose
 ---
 
 **Last Updated**: July 2026  
-**OPA Version Tested**: Latest (0.65.0+)  
+**OPA Version Tested**: 1.18.2  
 **Python Version**: 3.8 - 3.14
